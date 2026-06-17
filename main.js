@@ -1,4 +1,4 @@
-const { app, BrowserWindow, globalShortcut, Tray, Menu, nativeImage, shell } = require('electron');
+const { app, BrowserWindow, globalShortcut, Tray, Menu, nativeImage, shell, ipcMain } = require('electron');
 const path = require('path');
 
 let mainWindow;
@@ -12,11 +12,11 @@ function createWindow() {
     show: false,
     autoHideMenuBar: true,
     titleBarStyle: 'hidden',
-    titleBarOverlay: process.platform === 'win32' ? {
+    titleBarOverlay: {
       color: '#ffffff',
       symbolColor: '#000000',
       height: 32
-    } : false,
+    },
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
@@ -30,11 +30,44 @@ function createWindow() {
     mainWindow.show();
   });
 
-  // Handle external links
-  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
-    if (url.startsWith('https://chat.deepseek.com')) {
-      return { action: 'allow' };
+  // Theme Sync logic
+  ipcMain.on('update-theme', (event, theme) => {
+    if (process.platform === 'win32') {
+      const isDark = theme === 'dark';
+      mainWindow.setTitleBarOverlay({
+        color: isDark ? '#1a1a1a' : '#ffffff',
+        symbolColor: isDark ? '#ffffff' : '#000000',
+        height: 32
+      });
     }
+  });
+
+  // Handle popups for login
+  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+    const popupDomains = [
+      'google.com',
+      'github.com',
+      'microsoftonline.com',
+      'appleid.apple.com',
+      'auth.'
+    ];
+
+    const isPopupDomain = popupDomains.some(domain => url.includes(domain));
+    const isDeepSeek = url.startsWith('https://chat.deepseek.com');
+
+    if (isDeepSeek || isPopupDomain) {
+      return {
+        action: 'allow',
+        overrideBrowserWindowOptions: {
+          autoHideMenuBar: true,
+          webPreferences: {
+            nodeIntegration: false,
+            contextIsolation: true
+          }
+        }
+      };
+    }
+
     shell.openExternal(url);
     return { action: 'deny' };
   });
@@ -51,10 +84,6 @@ function createWindow() {
 function createTray() {
   const iconPath = path.join(__dirname, 'icon.png');
   let icon = nativeImage.createFromPath(iconPath);
-
-  if (icon.isEmpty()) {
-    console.log('Icon not found, using empty icon for tray');
-  }
 
   tray = new Tray(icon.isEmpty() ? nativeImage.createEmpty() : icon);
   const contextMenu = Menu.buildFromTemplate([
@@ -80,7 +109,6 @@ function createTray() {
   });
 }
 
-// Ensure single instance
 const gotTheLock = app.requestSingleInstanceLock();
 
 if (!gotTheLock) {
@@ -98,7 +126,6 @@ if (!gotTheLock) {
     createWindow();
     createTray();
 
-    // Register Alt+Space shortcut
     globalShortcut.register('Alt+Space', () => {
       if (mainWindow.isVisible() && mainWindow.isFocused()) {
         mainWindow.hide();

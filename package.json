@@ -11,12 +11,9 @@
   "keywords": [],
   "author": "DeepSeek User",
   "license": "ISC",
-  "dependencies": {
-    "electron-localshortcut": "^3.2.1"
-  },
   "devDependencies": {
-    "electron": "^31.0.0",
-    "electron-builder": "^24.13.3"
+    "electron": "^42.4.1",
+    "electron-builder": "^26.15.3"
   },
   "build": {
     "appId": "com.deepseek.desktop",

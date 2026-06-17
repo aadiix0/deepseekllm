@@ -6,8 +6,10 @@ A polished Windows desktop application for DeepSeek using the web version, desig
 - **Global Shortcut:** Press `Alt + Space` to quickly show or hide the app from anywhere.
 - **System Tray Integration:** Runs in the system tray. Closing the window hides it to the tray for instant access.
 - **Modern UI:** Frameless design with integrated Windows controls for a native look and feel.
+- **Voice Mode (NEW):** Click the microphone button in the bottom right to enable "Talk Back" mode. The app will read AI responses aloud.
+- **In-App Login (NEW):** Handles Google, GitHub, and other login pop-ups within the app smoothly.
 - **Custom Draggable Region:** Drag the app by the top bar just like a native window.
-- **External Link Handling:** Opens external links in your default web browser while keeping DeepSeek inside the app.
+- **External Link Handling:** Opens non-login external links in your default web browser.
 - **Session Persistence:** Keeps you logged in across restarts.
 
 ## Installation for Users
@@ -37,4 +39,4 @@ The installer will be generated in the `dist/` directory.
 
 ## Configuration
 - **Shortcut:** The default global shortcut is `Alt + Space`. You can modify this in `main.js`.
-- **UI Tweaks:** You can add custom CSS or behavior in `preload.js`.
+- **Voice Mode:** Uses the built-in system voices (Free & Simple). Enable it via the floating button in the app.
