@@ -5,12 +5,11 @@ A polished Windows desktop application for DeepSeek using the web version, desig
 ## Features
 - **Global Shortcut:** Press `Alt + Space` to quickly show or hide the app from anywhere.
 - **System Tray Integration:** Runs in the system tray. Closing the window hides it to the tray for instant access.
-- **Modern UI:** Frameless design with integrated Windows controls for a native look and feel.
-- **Voice Mode (NEW):** Click the microphone button in the bottom right to enable "Talk Back" mode. The app will read AI responses aloud.
-- **In-App Login (NEW):** Handles Google, GitHub, and other login pop-ups within the app smoothly.
-- **Custom Draggable Region:** Drag the app by the top bar just like a native window.
-- **External Link Handling:** Opens non-login external links in your default web browser.
-- **Session Persistence:** Keeps you logged in across restarts.
+- **Modern UI:** Frameless design with integrated Windows controls and automatic Dark Mode syncing.
+- **Custom Personas (NEW):** A slide-out sidebar (on the left) lets you switch between pre-programmed personas like **Bug Hunter GPT** and **Dating GPT (Smooth Operator)**. You can also create and save your own custom personas.
+- **Voice Mode:** Click the microphone button in the bottom right to enable "Talk Back" mode. The app will read AI responses aloud and listen for your voice.
+- **In-App Login:** Handles Google, GitHub, and other login pop-ups within the app smoothly.
+- **Custom Draggable Region:** Drag the app by the very top edge.
 
 ## Installation for Users
 1. Download the latest `.exe` from the [Releases](#) page (if available).
@@ -37,6 +36,6 @@ npm run dist
 ```
 The installer will be generated in the `dist/` directory.
 
-## Configuration
-- **Shortcut:** The default global shortcut is `Alt + Space`. You can modify this in `main.js`.
-- **Voice Mode:** Uses the built-in system voices (Free & Simple). Enable it via the floating button in the app.
+## Pre-programmed Personas
+- **Bug Hunter GPT:** Expert in penetration testing, exploits, and vulnerability reporting.
+- **Dating GPT (Smooth Operator):** Elite coach for cold approach, conversation teasing, and analyzing chat screenshots.
